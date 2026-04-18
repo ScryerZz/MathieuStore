@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="clr-namespace:MathieuStore.Data"
+             x:Class="MathieuStore.Pages.User.ReviewsPage"
+             x:CompileBindings="True">
+    <DockPanel Margin="16">
+        <Button DockPanel.Dock="Bottom" x:Name="btnAddReview" Content="Добавить отзыв"
+                HorizontalAlignment="Left" Margin="0,8,0,0"
+                Click="BtnAddReview_Click" />
+        <DataGrid x:Name="dgReviews"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  x:DataType="data:Review">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Тип"         Binding="{Binding TargetType}"          Width="80" />
+                <DataGridTextColumn Header="Услуга"      Binding="{Binding Service.Name}"        Width="160" />
+                <DataGridTextColumn Header="Мастер"      Binding="{Binding Master.User.FullName}" Width="140" />
+                <DataGridTextColumn Header="Рейтинг"     Binding="{Binding Rating}"              Width="80" />
+                <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}"             Width="200" />
+                <DataGridTextColumn Header="Дата"        Binding="{Binding CreatedAt}"           Width="130" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="clr-namespace:MathieuStore.Data"
+             x:Class="MathieuStore.Pages.Moderator.ModServicesPage"
+             x:CompileBindings="True">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+            <Button x:Name="btnAdd"            Content="Добавить"         Click="BtnAdd_Click" />
+            <Button x:Name="btnEdit"           Content="Изменить"         Click="BtnEdit_Click" />
+            <Button x:Name="btnDelete"         Content="Удалить"          Click="BtnDelete_Click" />
+            <Button x:Name="btnAssignMaster"   Content="Привязать мастера"  Click="BtnAssignMaster_Click" />
+            <Button x:Name="btnUnassignMaster" Content="Отвязать мастера"   Click="BtnUnassignMaster_Click" />
+        </StackPanel>
+        <DataGrid x:Name="dgServices"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  x:DataType="data:Service">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id"          Binding="{Binding Id}"                Width="50" />
+                <DataGridTextColumn Header="Название"    Binding="{Binding Name}"              Width="160" />
+                <DataGridTextColumn Header="Описание"    Binding="{Binding Description}"       Width="180" />
+                <DataGridTextColumn Header="Цена"        Binding="{Binding Price, StringFormat='{}{0:F2} ₽'}" Width="90" />
+                <DataGridTextColumn Header="Категория"   Binding="{Binding Category}"          Width="90" />
+                <DataGridTextColumn Header="Коллекция"   Binding="{Binding Collection.Name}"   Width="110" />
+                <DataGridTextColumn Header="Мастер"      Binding="{Binding Master.User.FullName}" Width="130" />
+                <DataGridTextColumn Header="Изображение" Binding="{Binding ImageFile}"         Width="100" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

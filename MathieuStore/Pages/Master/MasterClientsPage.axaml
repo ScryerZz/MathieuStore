@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="clr-namespace:MathieuStore.Data"
+             x:Class="MathieuStore.Pages.Master.MasterClientsPage"
+             x:CompileBindings="True">
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top" Text="Мои клиенты" FontSize="20" FontWeight="Bold" Margin="0,0,0,12" />
+        <DataGrid x:Name="dgClients"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  x:DataType="data:Booking">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Клиент"         Binding="{Binding User.FullName}"    Width="180" />
+                <DataGridTextColumn Header="Услуга"         Binding="{Binding Service.Name}"     Width="200" />
+                <DataGridTextColumn Header="Дата"           Binding="{Binding BookingDate}"      Width="110" />
+                <DataGridTextColumn Header="Номер очереди"  Binding="{Binding QueueNumber}"      Width="130" />
+                <DataGridTextColumn Header="Статус"         Binding="{Binding Status}"           Width="100" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

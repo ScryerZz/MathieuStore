@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MathieuStore.Windows.EditUserWindow"
+        x:CompileBindings="True"
+        Title="Изменить пользователя"
+        Width="400" Height="380"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Имя:" />
+        <TextBox x:Name="tbFullName" />
+        <TextBlock Text="Логин:" />
+        <TextBox x:Name="tbUsername" />
+        <TextBlock Text="Пароль:" />
+        <TextBox x:Name="tbPassword" />
+        <TextBlock Text="Контактная информация:" />
+        <TextBox x:Name="tbContactInfo" />
+        <TextBlock x:Name="tbError" Foreground="Red" IsVisible="False" />
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button x:Name="btnSave"   Content="Сохранить" Click="BtnSave_Click" />
+            <Button x:Name="btnCancel" Content="Отмена"    Click="BtnCancel_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

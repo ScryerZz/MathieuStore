@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MathieuStore.Windows.AddServiceWindow"
+        x:CompileBindings="True"
+        Title="Добавить услугу"
+        Width="460" Height="520"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Название:" />
+        <TextBox x:Name="tbName" />
+        <TextBlock Text="Описание:" />
+        <TextBox x:Name="tbDescription" Height="60" AcceptsReturn="True" />
+        <TextBlock Text="Цена:" />
+        <TextBox x:Name="tbPrice" />
+        <TextBlock Text="Коллекция:" />
+        <ComboBox x:Name="cbCollection" Width="200" />
+        <TextBlock Text="Категория:" />
+        <ComboBox x:Name="cbCategory" Width="200" SelectionChanged="CbCategory_SelectionChanged" />
+        <TextBlock Text="Изображение:" />
+        <ComboBox x:Name="cbImage" Width="200" />
+        <TextBlock x:Name="tbError" Foreground="Red" IsVisible="False" />
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button x:Name="btnSave"   Content="Сохранить" Click="BtnSave_Click" />
+            <Button x:Name="btnCancel" Content="Отмена"    Click="BtnCancel_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

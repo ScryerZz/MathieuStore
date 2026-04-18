@@ -1,0 +1,166 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MathieuStore.MainWindow"
+        x:CompileBindings="True"
+        Title="MathieuStore"
+        Width="1200"
+        Height="700"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        Icon="avares://MathieuStore/Assets/Logo.ico">
+
+    <Grid RowDefinitions="40,*">
+
+        <!-- Row 0: TitleBar -->
+        <DockPanel Grid.Row="0" Background="#2D2D2D" LastChildFill="True">
+            <Image DockPanel.Dock="Left"
+                   Source="avares://MathieuStore/Assets/Logo.png"
+                   Width="32" Height="32"
+                   Margin="6,0,4,0"
+                   VerticalAlignment="Center" />
+            <TextBlock DockPanel.Dock="Left"
+                       Text="MathieuStore"
+                       Foreground="White"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"
+                       Margin="0,0,8,0" />
+            <Button x:Name="btnClose"
+                    DockPanel.Dock="Right"
+                    Content="✕"
+                    Width="40" Height="40"
+                    Foreground="White"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    FontSize="14"
+                    VerticalAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    Click="BtnClose_Click" />
+            <Button x:Name="btnMinimize"
+                    DockPanel.Dock="Right"
+                    Content="—"
+                    Width="40" Height="40"
+                    Foreground="White"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    FontSize="14"
+                    VerticalAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    Click="BtnMinimize_Click" />
+            <Panel />
+        </DockPanel>
+
+        <!-- Row 1: Nav + Content -->
+        <Grid Grid.Row="1" ColumnDefinitions="200,*">
+
+            <!-- Col 0: Navigation StackPanel -->
+            <Grid Grid.Column="0" RowDefinitions="*,Auto">
+            <StackPanel Grid.Row="0" Background="#3A3A3A" Spacing="2" Margin="0,8,0,0">
+
+                <!-- User role buttons -->
+                <Button x:Name="btnNavServices"
+                        Content="Услуги"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavServices_Click" />
+                <Button x:Name="btnNavMyBookings"
+                        Content="Мои записи"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavMyBookings_Click" />
+                <Button x:Name="btnNavBalance"
+                        Content="Баланс"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavBalance_Click" />
+                <Button x:Name="btnNavReviews"
+                        Content="Отзывы"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavReviews_Click" />
+
+                <!-- Moderator role buttons -->
+                <Button x:Name="btnNavModServices"
+                        Content="Услуги"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavModServices_Click" />
+                <Button x:Name="btnNavCollections"
+                        Content="Коллекции"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavCollections_Click" />
+                <Button x:Name="btnNavMasters"
+                        Content="Мастера"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavMasters_Click" />
+
+                <!-- Admin role buttons -->
+                <Button x:Name="btnNavUsers"
+                        Content="Пользователи"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavUsers_Click" />
+                <Button x:Name="btnNavEmployees"
+                        Content="Сотрудники"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavEmployees_Click" />
+
+                <!-- Master role buttons -->
+                <Button x:Name="btnNavMasterClients"
+                        Content="Мои клиенты"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavMasterClients_Click" />
+                <Button x:Name="btnNavMasterServices"
+                        Content="Мои услуги"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavMasterServices_Click" />
+                <Button x:Name="btnNavQualification"
+                        Content="Повышение квалификации"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        Margin="8,2"
+                        Click="BtnNavQualification_Click" />
+
+            </StackPanel>
+
+                <StackPanel Background="#3A3A3A" VerticalAlignment="Bottom">
+                <!-- Logout button pinned to bottom -->
+                <Button Grid.Row="1"
+                        x:Name="btnLogout"
+                        Content="Выйти"
+                        IsVisible="True"
+                        HorizontalAlignment="Stretch"
+                        Background="#3A3A3A"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Margin="8,4,8,8"
+                        Click="BtnLogout_Click" />
+                    </StackPanel>
+            </Grid>
+
+            <!-- Col 1: Main content area -->
+            <ContentControl x:Name="MainContent" Grid.Column="1" />
+
+        </Grid>
+
+    </Grid>
+</Window>

@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MathieuStore.Windows.AddCollectionWindow"
+        x:CompileBindings="True"
+        Title="Добавить коллекцию"
+        Width="360" Height="200"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="Название:" />
+        <TextBox x:Name="tbName" />
+        <TextBlock x:Name="tbError" Foreground="Red" IsVisible="False" />
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button x:Name="btnSave"   Content="Сохранить" Click="BtnSave_Click" />
+            <Button x:Name="btnCancel" Content="Отмена"    Click="BtnCancel_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

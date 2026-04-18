@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MathieuStore.Pages.LoginPage"
+             x:CompileBindings="True">
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="360">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Вход в систему"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center"/>
+
+        <TextBox Grid.Row="2"
+                 x:Name="tbUsername"
+                 Watermark="Имя пользователя"/>
+
+        <TextBox Grid.Row="4"
+                 x:Name="tbPassword"
+                 Watermark="Пароль"
+                 PasswordChar="•"/>
+
+        <TextBlock Grid.Row="6"
+                   x:Name="tbError"
+                   Text="Неверное имя пользователя или пароль"
+                   Foreground="Red"
+                   IsVisible="False"
+                   HorizontalAlignment="Center"/>
+
+        <Button Grid.Row="8"
+                x:Name="btnLogin"
+                Content="Войти"
+                HorizontalAlignment="Stretch"
+                Click="BtnLogin_Click"/>
+
+        <Button Grid.Row="10"
+                x:Name="btnRegister"
+                Content="Зарегистрироваться"
+                HorizontalAlignment="Stretch"
+                Click="BtnRegister_Click"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="clr-namespace:MathieuStore.Data"
+             x:Class="MathieuStore.Pages.User.ServicesPage"
+             x:CompileBindings="True">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,8">
+            <TextBlock Text="Коллекция:" VerticalAlignment="Center" />
+            <ComboBox x:Name="cbCollection" Width="200" SelectionChanged="CbCollection_SelectionChanged" />
+            <Button Content="Сбросить фильтр" Click="BtnResetFilter_Click" />
+        </StackPanel>
+        <Button DockPanel.Dock="Bottom" x:Name="btnBook" Content="Записаться"
+                HorizontalAlignment="Left" Margin="0,8,0,0"
+                Click="BtnBook_Click" IsEnabled="False" />
+        <DataGrid x:Name="dgServices"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  SelectionChanged="DgServices_SelectionChanged"
+                  x:DataType="data:Service">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название"   Binding="{Binding Name}"                Width="150" />
+                <DataGridTextColumn Header="Описание"   Binding="{Binding Description}"         Width="200" />
+                <DataGridTextColumn Header="Цена"       Binding="{Binding Price, StringFormat='{}{0:F2} ₽'}" Width="90" />
+                <DataGridTextColumn Header="Коллекция"  Binding="{Binding Collection.Name}"     Width="110" />
+                <DataGridTextColumn Header="Мастер"     Binding="{Binding Master.User.FullName}" Width="130" />
+                <DataGridTextColumn Header="Категория"  Binding="{Binding Category}"            Width="90" />
+                <DataGridTemplateColumn Header="Фото" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="data:Service">
+                            <Image Width="60" Height="60" Stretch="UniformToFill"
+                                   Source="{Binding ImagePath}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

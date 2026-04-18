@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MathieuStore.Windows.BookingWindow"
+        x:CompileBindings="True"
+        Title="Запись на услугу"
+        Width="420" Height="320"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock x:Name="tbServiceName" FontSize="16" FontWeight="Bold" />
+        <TextBlock x:Name="tbMasterName" FontSize="14" />
+        <DatePicker x:Name="dpDate" />
+        <TextBlock x:Name="tbError" Text="Дата должна быть в будущем" Foreground="Red" IsVisible="False" />
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button x:Name="btnConfirm" Content="Подтвердить" Click="BtnConfirm_Click" />
+            <Button x:Name="btnCancel" Content="Отмена" Click="BtnCancel_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

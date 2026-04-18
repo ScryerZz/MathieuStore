@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="clr-namespace:MathieuStore.Data"
+             x:Class="MathieuStore.Pages.User.MyBookingsPage"
+             x:CompileBindings="True">
+    <DockPanel Margin="16">
+        <Button DockPanel.Dock="Bottom" x:Name="btnCancel" Content="Отменить запись"
+                HorizontalAlignment="Left" Margin="0,8,0,0"
+                Click="BtnCancel_Click" IsEnabled="False" />
+        <DataGrid x:Name="dgBookings"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  SelectionChanged="DgBookings_SelectionChanged"
+                  x:DataType="data:Booking">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Услуга"          Binding="{Binding Service.Name}"          Width="180" />
+                <DataGridTextColumn Header="Мастер"          Binding="{Binding Master.User.FullName}"  Width="150" />
+                <DataGridTextColumn Header="Дата"            Binding="{Binding BookingDate}"           Width="100" />
+                <DataGridTextColumn Header="Номер очереди"   Binding="{Binding QueueNumber}"           Width="120" />
+                <DataGridTextColumn Header="Статус"          Binding="{Binding Status}"                Width="100" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

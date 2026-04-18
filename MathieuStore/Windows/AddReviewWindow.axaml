@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MathieuStore.Windows.AddReviewWindow"
+        x:CompileBindings="True"
+        Title="Добавить отзыв"
+        Width="420" Height="400"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="Тип отзыва:" />
+        <ComboBox x:Name="cbTargetType" Width="200" SelectionChanged="CbTargetType_SelectionChanged" />
+        <TextBlock Text="Объект:" />
+        <ComboBox x:Name="cbTarget" Width="200" />
+        <TextBlock Text="Рейтинг (1-5):" />
+        <NumericUpDown x:Name="nudRating" Minimum="1" Maximum="5" Value="1" Width="100" />
+        <TextBlock Text="Комментарий:" />
+        <TextBox x:Name="tbComment" Height="60" AcceptsReturn="True" />
+        <TextBlock x:Name="tbError" Foreground="Red" IsVisible="False" />
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button x:Name="btnSave" Content="Сохранить" Click="BtnSave_Click" />
+            <Button x:Name="btnCancel" Content="Отмена" Click="BtnCancel_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>
